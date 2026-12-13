@@ -1,54 +1,39 @@
-# Best Wi-Fi at KIIT
+﻿# Best Wi-Fi at KIIT
 
-A prototype to help students find and compare network performance across KIIT campus zones.
-
-## Current prototype
-
-- Choose a campus and block; Campus 25 includes mapped room labels on Ground, First, Second, and Third floors.
-- Optionally suggest a campus using browser location. GPS points cover Campuses 1–25; indoor block, floor, and zone selection remains manual.
-- Run a browser-based download/upload speed test through Measurement Lab (M-Lab).
-- Save readings in this browser and export them as CSV.
-- Rank zones with local readings using a provisional score based on recent median download (70%) and upload (30%). A zone needs at least three recent readings to be called the proven best.
+Student crowdsourcing prototype to compare real internet performance across campus zones. The project contains the responsive web preview, a Python API that uses Supabase when configured (SQLite fallback for local development), and a Flutter Android/Windows app shell.
 
 ## Run locally
 
-The browser location feature requires localhost or HTTPS. From PowerShell, run:
-
 ```powershell
-python -m http.server 8765 --directory .
+python backend/server.py
+python -m http.server 8765
 ```
 
-Then open <http://localhost:8765/best-wifi-kiit.html> and allow location access when prompted.
+Open <http://127.0.0.1:8765/best-wifi-kiit.html>. API health is at <http://127.0.0.1:8788/health>. API docs and request examples: [backend/README.md](backend/README.md). To share live rankings between devices, create a Supabase project, apply the SQL migration, configure the API host with its project URL and server-only secret key, and host the API on HTTPS. This wiring is ready, but the preview currently reports `sqlite-local` until Supabase credentials are configured on the API host; readings are not cross-device before that step.
 
-## Data and privacy
+## Current real speed measurement
 
-- No Wi-Fi measurements are fabricated. A location with no readings remains unranked.
-- Measurements currently stay in this browser; there is no shared backend or cross-device crowdsource database.
-- The M-Lab test requires user consent. M-Lab publishes measurement data, which may include the public IP address and test time. Review [M-Lab's privacy policy](https://www.measurementlab.net/privacy/) before testing.
-- Campus/block/zone selection is saved locally with readings and is not sent to M-Lab by this prototype.
+The browser test uses M-Lab NDT7 for download and upload. It requires internet access and explicit M-Lab data-policy consent. M-Lab may publish the tester's IP address and test time. A separate opt-in sends the measured speeds and selected campus/block/floor/zone to the Best Wi-Fi backend. A current location permission is mandatory for starting a test; the prototype checks the selected campus vicinity and broad KIIT bounds, then discards precise coordinates. It does not verify an indoor block/floor/room. The backend does not store SSID, BSSID, GPS coordinates or IP. Browser tests do not reliably expose Wi-Fi RSSI; Android native RSSI collection is a later app task.
 
-## Known limitations
+## App source
 
-- A speed test measures end-to-end internet performance, not Wi-Fi signal strength (RSSI), access point coverage, or crowding.
-- Browser location can suggest a campus only; it cannot reliably identify indoor block/floor/zone. Campus points are approximate pins, not building boundaries.
-- Campus 26 has no GPS point in the coordinate source. Other campuses use placeholder blocks and zones; confirm and replace these before relying on rankings.
-- The score is a simple provisional rule, not machine learning. Reliability and crowding are not yet included.
-- Results are local to the device until a shared backend is added.
+Flutter app sources are in [app](app). Flutter, Android tooling and Windows desktop support are needed to generate platform runners and build APK/Windows release folders. Read [app/README.md](app/README.md). This workspace currently has not produced signed APKs or a Windows installer.
 
-## Next steps
+## Location data and limits
 
-1. Verify block, floor, and zone labels for each campus.
-2. Collect repeated speed readings across zones and times; use the included CSV template for pilot data.
-3. Obtain access point locations/telemetry or build a native Wi-Fi scanner to collect signal strength and roaming information.
-4. Add a shared database with privacy controls, data validation, abuse prevention, and minimum-sample ranking rules.
-5. Evaluate a machine-learning model only after enough validated, repeated measurements are available.
+- KIIT campus labels are included with KISS excluded; many campus block/floor maps are not publicly verified. Generic block labels in the web preview are marked as placeholders and should not be treated as confirmed buildings.
+- C25Go includes Campus 25 academic Blocks A, B, C and Ground/First/Second/Third floor labels. The prototype now includes Block C labels visible in its search. [C25Go](https://c25map.fedkiit.com/)
+- KIIT Navigator shows KP-25 as a hostel pin, but its internal block/floor/zone structure is not established. [KIIT Navigator](https://digital.kiit.ac.in/map/)
+- Local starter API uses SQLite and binds only to localhost. It is not production-ready: public hosting needs HTTPS, managed database, authentication or abuse controls, rate limits, backups, retention policy and a privacy notice.
+- No readings are fabricated. No location has a real best result until students submit enough readings. Three recent tests is the provisional minimum. The ranking is a simple robust-median score, not machine learning. Speed tests measure end-to-end network conditions and cannot isolate Wi-Fi range, crowding or provider backhaul.
+- The M-Lab measurement flow depends on M-Lab availability, device/browser support, network conditions and test server selection. No speed test can be guaranteed to work perfectly on every network/device.
 
 ## Files
 
-- `best-wifi-kiit.html` — standalone prototype.
-- `best-wifi-kiit-journey.md` — user journey, sources, limitations, and implementation notes.
-- `kiit-wifi-measurement-template.csv` — measurement template.
+- `best-wifi-kiit.html` - responsive web preview and M-Lab measurement flow.
+- `backend/server.py` - local crowdsourcing API.
+- `app/` - Flutter wrapper source for Android and Windows.
+- `best-wifi-kiit-journey.md` - original journey and research notes.
+- `kiit-wifi-measurement-template.csv` - CSV template for existing pilot readings.
 
-## License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+MIT license; see [LICENSE](LICENSE).

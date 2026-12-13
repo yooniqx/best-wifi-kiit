@@ -1,0 +1,15 @@
+# Local crowd readings and Python cache
+backend/*.sqlite3
+backend/__pycache__/
+*.py[cod]
+
+# Never commit local secrets
+.env
+.env.*
+!**/.env.example
+backend/.env
+
+# Flutter builds and generated platform folders
+app/.dart_tool/
+app/build/
+app/.flutter-plugins*
