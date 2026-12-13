@@ -16,7 +16,81 @@
 
 
 .locate-button,.test-button{border:0;border-radius:10px;padding:10px 13px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.locate-button{width:100%;margin:0 0 10px;background:#e7f2eb;color:#176e57}.speed-panel{margin-top:24px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#f9fbf8}.speed-heading{display:flex;justify-content:space-between;gap:14px}.speed-heading h3{margin:4px 0;font-size:21px}.speed-heading p{margin:0 0 16px;color:var(--muted);font-size:12px}.zone-label{display:block;font-weight:700;font-size:12px;margin-bottom:7px}.speed-panel select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit}.privacy-copy{margin:14px 0;padding:12px;border-radius:10px;background:#fff5df;color:#67551d;font-size:11px}.consent-row{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);margin:12px 0}.test-button{background:#176e57;color:white}.test-button:disabled{opacity:.45;cursor:not-allowed}.test-status,.test-history{font-size:12px;color:var(--muted);margin:10px 0}.test-results{display:flex;gap:28px;padding:17px 0}.test-results[hidden]{display:none!important}.test-results div span{display:block;color:var(--muted);font-size:10px}.test-results b{font-size:20px}.history-head{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.history-head h4{margin:0;font-size:13px}.history-head button{border:0;background:none;color:var(--green);font-weight:700;cursor:pointer}.method{font-size:11px;color:var(--muted);line-height:1.6;margin-top:15px}
-.nearby-options{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.nearby-campus{border:1px solid #c7dacf;background:#fff;color:#176e57;border-radius:9px;padding:8px 10px;font:inherit;font-size:11px;font-weight:750;cursor:pointer}.nearby-campus:hover{background:#e8f4eb}</style></head>
+.nearby-options{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.nearby-campus{border:1px solid #c7dacf;background:#fff;color:#176e57;border-radius:9px;padding:8px 10px;font:inherit;font-size:11px;font-weight:750;cursor:pointer}.nearby-campus:hover{background:#e8f4eb}
+/* Responsive layout adjustments: landing hero styles intentionally remain unchanged. */
+@media(max-width:760px){
+  .film-copy{top:12%;left:clamp(18px,6vw,26px);width:calc(100% - clamp(36px,12vw,52px));min-height:0}
+  .film-art{width:min(82vw,420px);right:50%;top:auto;bottom:10%;transform:translateX(50%)}
+  .film-chapter h2{font-size:clamp(38px,10vw,62px);overflow-wrap:anywhere}
+  .film-chapter p{max-width:42ch}
+  .section{width:100%;max-width:1120px;padding-inline:clamp(16px,4.5vw,26px)}
+  .selector-card,.answer,.speed-panel,.field,.area,.winner{min-width:0;max-width:100%}
+  .field select,.speed-panel select{min-width:0;max-width:100%}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .area-top{align-items:flex-start}
+  .stats{min-width:0;row-gap:10px}
+}
+@media(max-width:480px){
+  .film-copy{top:10%;min-height:0}
+  .film-chapter>span{font-size:9px;letter-spacing:.12em;margin-bottom:9px}
+  .film-chapter h2{font-size:clamp(36px,10.5vw,50px);line-height:1;letter-spacing:-.065em;margin-bottom:9px}
+  .film-chapter p{font-size:12px;line-height:1.45;max-width:33ch}
+  .film-art{width:min(72vw,290px);bottom:11%}
+  .art-label{max-width:42%;font-size:7px;letter-spacing:.08em;padding:6px 7px;overflow-wrap:anywhere}
+  .film-bottom{left:16px;right:16px;gap:7px;letter-spacing:.08em}
+  .film-track{min-width:24px}
+  .selector-card{padding:18px;border-radius:19px}
+  .card-top{gap:10px;margin-bottom:18px;min-width:0}
+  .card-top h3{font-size:17px;overflow-wrap:anywhere}
+  .demo-pill{max-width:100%;overflow-wrap:anywhere}
+  .field{padding:14px}
+  .field select,.speed-panel select{font-size:16px}
+  .answer-head{gap:10px}
+  .answer-head h2{font-size:clamp(24px,7.5vw,34px);overflow-wrap:anywhere}
+  .answer-head .reset{max-width:100%;white-space:normal}
+  .winner{padding:19px 18px}
+  .winner:after{width:112px;height:112px;right:0;top:-30px;box-shadow:0 0 0 18px #c7f2d40a}
+  .winner:after{width:112px;height:112px;right:0;top:-30px;box-shadow:0 0 0 18px #c7f2d40a}
+  .winner h2{overflow-wrap:anywhere}
+  .area{padding:14px}
+  .area-top{gap:8px}
+  .area h3{min-width:0;overflow-wrap:anywhere}
+  .score{font-size:10px;white-space:normal;text-align:right}
+  .stats{gap:10px 14px}
+  .stats>span{min-width:calc(50% - 14px);overflow-wrap:anywhere}
+  .speed-panel{padding:16px;border-radius:15px}
+  .speed-heading{align-items:flex-start;min-width:0}
+  .speed-heading>div{min-width:0}
+  .speed-heading h3{font-size:19px}
+  .privacy-copy{overflow-wrap:anywhere}
+  .test-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 0}
+  .test-results>div{min-width:0}
+  .test-results b{font-size:clamp(15px,5vw,19px);overflow-wrap:anywhere}
+  .test-results div span{font-size:9px;line-height:1.3}
+  .history-head{align-items:flex-start;gap:8px}
+  .history-head h4{min-width:0;overflow-wrap:anywhere}
+  .history-head button{flex:none;padding:4px 0}
+  .nearby-options{gap:6px}
+  .nearby-campus{min-height:40px;max-width:100%;white-space:normal}
+  .locate-button,.test-button,.reset{min-height:44px}
+}
+@media(max-width:359px){
+  .film-art{width:min(68vw,250px);bottom:12%}
+  .selector-card{padding:15px}
+  .section{padding-inline:14px}
+  .stats>span{min-width:100%}
+}
+@media(max-height:520px) and (min-width:761px){
+  .film-sticky{min-height:520px}
+  .film-copy{min-height:0}
+  .film-chapter h2{font-size:clamp(34px,5vw,58px)}
+  .film-art{width:min(48vw,56vh,420px)}
+}
+@media(max-height:760px) and (max-width:760px){
+  .film-copy{top:9%}
+  .film-art{width:min(58vw,34svh,260px);bottom:9%}
+}
+</style></head>
 <body>
 <section class="hero" aria-label="Best Wi-Fi introduction"><div class="hero-orbit" aria-hidden="true"><div class="wifi-glyph">⌁</div></div><div class="hero-inner"><div class="hero-brand"><span class="brand-mark">⌁</span><span>KIIT campus guide</span></div><h1>Best <span>Wi-Fi.</span></h1><p class="hero-copy">Find your next study spot, one campus and one floor at a time.</p></div><div class="hero-bottom"><a class="scroll-cue" href="#story"><i>↓</i><span>Scroll to explore</span></a><span>Campus · Block · Floor · Room</span></div></section>
 <section class="film" id="story" aria-label="Scroll through the location journey">
@@ -85,4 +159,4 @@ document.querySelector('#startTest').onclick=async()=>{const btn=document.queryS
 document.querySelector('#exportTests').onclick=()=>{const rows=[['time','campus','block','floor','zone','download_mbps','upload_mbps','min_rtt_ms'],...tests.map(t=>[new Date(t.time).toISOString(),t.campus,t.block,t.floor,t.zone,t.down,t.up,t.latency])];const blob=new Blob([rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='best-wifi-readings.csv';a.click();URL.revokeObjectURL(a.href)};
 floor.onchange=show;
 document.querySelector('#reset').onclick=()=>{campus.value='';block.innerHTML='<option value="">Select a campus first...</option>';block.disabled=true;floor.innerHTML='<option value="">Select a block first...</option>';floor.disabled=true;floorField.hidden=true;answer.classList.remove('show');window.scrollTo({top:0,behavior:'smooth'})};
-</script><script>const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.16});document.querySelectorAll("[data-reveal]").forEach(el=>observer.observe(el));</script><script>const film=document.querySelector("#story"),filmCount=document.querySelector("#filmCount"),filmProgress=document.querySelector("#filmProgress"),filmStatus=document.querySelector("#filmStatus"),chapters=[...document.querySelectorAll("[data-chapter]")];const scene={campus:document.querySelector("#campusScene"),block:document.querySelector("#blockScene"),rooms:document.querySelector("#roomScene"),wifi:document.querySelector("#wifiScene")};const labels={campus:document.querySelector(".label-campus"),block:document.querySelector(".label-block"),room:document.querySelector(".label-room")};let frame=0;const clamp=v=>Math.max(0,Math.min(1,v));const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};function filmUpdate(){frame=0;const travel=Math.max(1,film.offsetHeight-window.innerHeight),p=clamp(-film.getBoundingClientRect().top/travel),chapter=p<.31?0:p<.66?1:2;chapters.forEach((el,i)=>el.classList.toggle("is-active",i===chapter));filmCount.innerHTML=`0${chapter+1} <i>/</i> 03`;filmProgress.style.width=`${Math.round(p*100)}%`;filmStatus.textContent=p>.96?"NOW FIND YOUR CAMPUS":"SCROLL TO CONTINUE";const fadeCampus=1-smooth(.13,.46,p),inBlock=smooth(.18,.39,p)*(1-smooth(.53,.72,p)),inRooms=smooth(.48,.69,p),inWifi=smooth(.68,.83,p);scene.campus.style.opacity=fadeCampus;scene.campus.style.transform=`translate(${p*15}px,${p*-12}px) scale(${1+p*.16})`;scene.block.style.opacity=inBlock;scene.block.setAttribute("transform",`translate(310 310) scale(${.48+smooth(.18,.45,p)*.62}) translate(-310 -310)`);scene.rooms.style.opacity=inRooms;scene.rooms.setAttribute("transform",`translate(310 310) scale(${.68+inRooms*.32}) translate(-310 -310)`);scene.wifi.style.opacity=inWifi;labels.campus.classList.toggle("on",p<.39);labels.block.classList.toggle("on",p>.28&&p<.72);labels.room.classList.toggle("on",p>.69);if(p>.72)scene.wifi.querySelector(".pulse-ring").style.animationPlayState="running"}function requestFilm(){if(!frame)frame=requestAnimationFrame(filmUpdate)}window.addEventListener("scroll",requestFilm,{passive:true});window.addEventListener("resize",requestFilm);filmUpdate();</script></body></html>
+</script><script>const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.03});document.querySelectorAll("[data-reveal]").forEach(el=>observer.observe(el));</script><script>const film=document.querySelector("#story"),filmCount=document.querySelector("#filmCount"),filmProgress=document.querySelector("#filmProgress"),filmStatus=document.querySelector("#filmStatus"),chapters=[...document.querySelectorAll("[data-chapter]")];const scene={campus:document.querySelector("#campusScene"),block:document.querySelector("#blockScene"),rooms:document.querySelector("#roomScene"),wifi:document.querySelector("#wifiScene")};const labels={campus:document.querySelector(".label-campus"),block:document.querySelector(".label-block"),room:document.querySelector(".label-room")};let frame=0;const clamp=v=>Math.max(0,Math.min(1,v));const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};function filmUpdate(){frame=0;const travel=Math.max(1,film.offsetHeight-window.innerHeight),p=clamp(-film.getBoundingClientRect().top/travel),chapter=p<.31?0:p<.66?1:2;chapters.forEach((el,i)=>el.classList.toggle("is-active",i===chapter));filmCount.innerHTML=`0${chapter+1} <i>/</i> 03`;filmProgress.style.width=`${Math.round(p*100)}%`;filmStatus.textContent=p>.96?"NOW FIND YOUR CAMPUS":"SCROLL TO CONTINUE";const fadeCampus=1-smooth(.13,.46,p),inBlock=smooth(.18,.39,p)*(1-smooth(.53,.72,p)),inRooms=smooth(.48,.69,p),inWifi=smooth(.68,.83,p);scene.campus.style.opacity=fadeCampus;scene.campus.style.transform=`translate(${p*15}px,${p*-12}px) scale(${1+p*.16})`;scene.block.style.opacity=inBlock;scene.block.setAttribute("transform",`translate(310 310) scale(${.48+smooth(.18,.45,p)*.62}) translate(-310 -310)`);scene.rooms.style.opacity=inRooms;scene.rooms.setAttribute("transform",`translate(310 310) scale(${.68+inRooms*.32}) translate(-310 -310)`);scene.wifi.style.opacity=inWifi;labels.campus.classList.toggle("on",p<.39);labels.block.classList.toggle("on",p>.28&&p<.72);labels.room.classList.toggle("on",p>.69);if(p>.72)scene.wifi.querySelector(".pulse-ring").style.animationPlayState="running"}function requestFilm(){if(!frame)frame=requestAnimationFrame(filmUpdate)}window.addEventListener("scroll",requestFilm,{passive:true});window.addEventListener("resize",requestFilm);filmUpdate();</script></body></html>
