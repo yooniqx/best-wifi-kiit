@@ -1,0 +1,2 @@
+measured_at,campus,block,floor,zone,download_mbps,upload_mbps,min_rtt_ms,packet_loss_percent,signal_dbm,device_type,notes
+,,,,,,,,,,,
